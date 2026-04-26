@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Dead Sea Scrolls | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        /* Improved font for notes section - clean and readable */
+        .notes-structure {
+            font-size: 0.8rem;
+            line-height: 1.75;
+            background: #fefef7;
+            padding: 18px 22px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            margin-bottom: 8px;
+            font-family: 'Inter', sans-serif;
+            color: #1e2f3c;
+        }
+        .notes-structure strong {
+            color: #1f5068;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+        }
+        .note-blank {
+            display: inline-block;
+            min-width: 140px;
+            margin: 0 6px;
+            vertical-align: middle;
+        }
+        .note-blank input {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .note-blank input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .note-blank input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+        .q-num {
+            display: inline-block;
+            font-weight: 800;
+            color: #2c7da0;
+            margin-right: 4px;
+            font-size: 0.8rem;
+            background: #eef2fa;
+            border-radius: 30px;
+            width: 22px;
+            text-align: center;
+            line-height: 22px;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1><i class="fas fa-scroll"></i> THE DEAD SEA SCROLLS</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <p>In late 1946 or early 1947, three Bedouin teenagers were tending their goats and sheep near the ancient settlement of Qumran, located on the northwest shore of the Dead Sea in what is now known as the West Bank. One of these young shepherds tossed a rock into an opening on the side of a cliff and was surprised to hear a shattering sound. He and his companions later entered the cave and stumbled across a collection of large clay jars, seven of which contained scrolls with writing on them. The teenagers took the seven scrolls to a nearby town where they were sold for a small sum to a local antiquities dealer. Word of the find spread, and Bedouins and archaeologists eventually unearthed tens of thousands of additional scroll fragments from 10 nearby caves; together they make up between 800 and 900 manuscripts. It soon became clear that this was one of the greatest archaeological discoveries ever made.</p>
+
+        <p>The origin of the Dead Sea Scrolls, which were written around 2,000 years ago between 150 BCE and 70 CE, is still the subject of scholarly debate even today. According to the prevailing theory, they are the work of a population that inhabited the area until Roman troops destroyed the settlement around 70 CE. The area was known as Judea at that time, and the people are thought to have belonged to a group called the Essenes, a devout Jewish sect.</p>
+
+        <p>The majority of the texts on the Dead Sea Scrolls are in Hebrew, with some fragments written in an ancient version of its alphabet thought to have fallen out of use in the fifth century BCE. But there are other languages as well. Some scrolls are in Aramaic, the language spoken by many inhabitants of the region from the sixth century BCE to the siege of Jerusalem in 70 CE. In addition, several texts feature translations of the Hebrew Bible into Greek.</p>
+
+        <p>The Dead Sea Scrolls include fragments from every book of the Old Testament of the Bible except for the Book of Esther. The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah; this copy, dated to the first century BCE, is considered the earliest biblical manuscript still in existence. Along with biblical texts, the scrolls include documents about sectarian regulations and religious writings that do not appear in the Old Testament.</p>
+
+        <p>The writing on the Dead Sea Scrolls is mostly in black or occasionally red ink, and the scrolls themselves are nearly all made of either parchment (animal skin) or an early form of paper called 'papyrus'. The only exception is the scroll numbered 3Q15, which was created out of a combination of copper and tin. Known as the Copper Scroll, this curious document features letters chiselled onto metal -- perhaps, as some have theorized, to better withstand the passage of time. One of the most intriguing manuscripts from Qumran, this is a sort of ancient treasure map that lists dozens of gold and silver caches. Using an unconventional vocabulary and odd spelling, it describes 64 underground hiding places that supposedly contain riches buried for safekeeping. None of these hoards have been recovered, possibly because the Romans pillaged Judea during the first century CE. According to various hypotheses, the treasure belonged to local people, or was rescued from the Second Temple before its destruction or never existed to begin with.</p>
+
+        <p>Some of the Dead Sea Scrolls have been on interesting journeys. In 1948, a Syrian Orthodox archbishop known as Mar Samuel acquired four of the original seven scrolls from a Jerusalem shoemaker and part-time antiquity dealer, paying less than $100 for them. He then travelled to the United States and unsuccessfully offered them to a number of universities, including Yale. Finally, in 1954, he placed an advertisement in the business newspaper The Wall Street Journal -- under the category 'Miscellaneous Items for Sale' -- that read: 'Biblical Manuscripts dating back to at least 200 B.C. are for sale. This would be an ideal gift to an educational or religious institution by an individual or group.' Fortunately, Israeli archaeologist and statesman Yigael Yadin negotiated their purchase and brought the scrolls back to Jerusalem, where they remain to this day.</p>
+
+        <p>In 2017, researchers from the University of Haifa restored and deciphered one of the last untranslated scrolls. The university's Eshbal Ratson and Jonathan Ben-Dov spent one year reassembling the 60 fragments that make up the scroll. Deciphered from a band of coded text on parchment, the find provides insight into the community of people who wrote it and the 364-day calendar they would have used. The scroll names celebrations that indicate shifts in seasons and details two yearly religious events known from another Dead Sea Scroll. Only one more known scroll remains untranslated.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS
+    const correctAnswers = {
+        q1: "rock",
+        q2: "cave",
+        q3: "clay",
+        q4: "Essenes",
+        q5: "Hebrew",
+        q6: "NOT GIVEN",
+        q7: "FALSE",
+        q8: "TRUE",
+        q9: "TRUE",
+        q10: "FALSE",
+        q11: "FALSE",
+        q12: "TRUE",
+        q13: "NOT GIVEN"
+    };
+
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        const expected = correctAnswers[qId];
+        if (qId === 'q1' || qId === 'q2' || qId === 'q3' || qId === 'q4' || qId === 'q5') {
+            return userVal.toString().trim().toLowerCase() === expected.toLowerCase();
+        }
+        return userVal === expected;
+    }
+
+    function getExplanation(qId, userVal, correctVal) {
+        const explanations = {
+            q1: "Paragraph 1: 'One of these young shepherds tossed a rock into an opening on the side of a cliff' → Answer: 'rock'.",
+            q2: "Paragraph 1: 'He and his companions later entered the cave and stumbled across a collection of large clay jars' → Answer: 'cave'.",
+            q3: "Paragraph 1: 'a collection of large clay jars' → containers made of 'clay' (material).",
+            q4: "Paragraph 2: 'the people are thought to have belonged to a group called the Essenes' → Answer: 'Essenes'.",
+            q5: "Paragraph 3: 'The majority of the texts on the Dead Sea Scrolls are in Hebrew' → main language → 'Hebrew'.",
+            q6: "Paragraph 1 says they sold scrolls 'for a small sum', but never mentions disappointment or feelings → NOT GIVEN.",
+            q7: "Paragraph 2: 'The origin ... is still the subject of scholarly debate even today' → contradicts 'agreement among academics' → FALSE.",
+            q8: "Paragraph 4: 'include fragments from every book of the Old Testament except Esther' and only Isaiah is entire → most books are incomplete → TRUE.",
+            q9: "Paragraph 5: 'letters chiselled onto metal', 'unconventional vocabulary and odd spelling' → written in unusual way → TRUE.",
+            q10: "Paragraph 6: Mar Samuel 'acquired four of the original seven scrolls ... paying less than $100 for them' → purchased, not given as gift → FALSE.",
+            q11: "Paragraph 6: 'unsuccessfully offered them to a number of universities, including Yale' → they were NOT keen to buy → FALSE.",
+            q12: "Paragraph 7: 'calendar they would have used ... names celebrations that indicate shifts in seasons and details two yearly religious events' → annual occasions → TRUE.",
+            q13: "Paragraph 7: 'Only one more known scroll remains untranslated' – no statement about current research by University of Haifa → NOT GIVEN."
+        };
+        let base = explanations[qId] || "Refer to passage.";
+        return `<strong>📖 Explanation:</strong> ${base}<br><span style="font-size:0.7rem;">Your answer: "${userVal || '(blank)'}" | Correct: ${correctVal}</span>`;
+    }
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"",
+        q6:"", q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // ----- QUESTIONS 1–5 : EXACT FORMAT with improved font -----
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 1–5</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes <strong>1–5</strong> on your answer sheet.
+            </div>
+            <div class="notes-structure">
+                <strong>The Dead Sea Scrolls</strong><br><br>
+                <strong>Discovery</strong><br>
+                Qumran, 1946/7<br>
+                • three Bedouin shepherds in their teens were near an opening on side of cliff<br>
+                • heard a noise of breaking when one teenager threw a <span class="q-num">1</span> <span class="note-blank"><input type="text" id="note-1" placeholder="" value="${userAnswers.q1}" ${submitted ? 'disabled' : ''}></span><br>
+                • teenagers went into the <span class="q-num">2</span> <span class="note-blank"><input type="text" id="note-2" placeholder="" value="${userAnswers.q2}" ${submitted ? 'disabled' : ''}></span> and found a number of containers made of <span class="q-num">3</span> <span class="note-blank"><input type="text" id="note-3" placeholder="" value="${userAnswers.q3}" ${submitted ? 'disabled' : ''}></span><br><br>
+                <strong>The scrolls</strong><br>
+                • date from between 150 BCE and 70 CE<br>
+                • thought to have been written by group of people known as the <span class="q-num">4</span> <span class="note-blank"><input type="text" id="note-4" placeholder="" value="${userAnswers.q4}" ${submitted ? 'disabled' : ''}></span><br>
+                • written mainly in the <span class="q-num">5</span> <span class="note-blank"><input type="text" id="note-5" placeholder="" value="${userAnswers.q5}" ${submitted ? 'disabled' : ''}></span> language<br>
+                • most are on religious topics, written using ink on parchment or papyrus
+            </div>
+            <div id="exp-notes-group" class="explanation-box" style="margin-top:12px;"></div>
+        </div>`;
+
+        // ----- QUESTIONS 6–13 : TFNG with full instruction -----
+        let tfStatements = {
+            6: "The Bedouin teenagers who found the scrolls were disappointed by how little money they received for them.",
+            7: "There is agreement among academics about the origin of the Dead Sea Scrolls.",
+            8: "Most of the books of the Bible written on the scrolls are incomplete.",
+            9: "The information on the Copper Scroll is written in an unusual way.",
+            10: "Mar Samuel was given some of the scrolls as a gift.",
+            11: "In the early 1950s, a number of educational establishments in the US were keen to buy scrolls from Mar Samuel.",
+            12: "The scroll that was pieced together in 2017 contains information about annual occasions in the Qumran area 2,000 years ago.",
+            13: "Academics at the University of Haifa are currently researching how to decipher the final scroll."
+        };
+
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 6–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in <strong>Reading Passage 1</strong>?<br><br>
+                In boxes <strong>6–13</strong> on your answer sheet, write<br><br>
+                <strong>TRUE</strong> – if the statement agrees with the information<br>
+                <strong>FALSE</strong> – if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> – if there is no information on this
+            </div>`;
+        
+        for (let i = 6; i <= 13; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        container.innerHTML = notesHtml + tfHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            for (let i = 1; i <= 5; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            for (let i = 6; i <= 13; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            displayExplanationsAfterSubmit();
+        }
+    }
+
+    function displayExplanationsAfterSubmit() {
+        let notesExplHtml = `<strong>📝 Questions 1–5 results:</strong><br>`;
+        for (let i = 1; i <= 5; i++) {
+            const userVal = userAnswers[`q${i}`] || "(blank)";
+            const correctVal = correctAnswers[`q${i}`];
+            const isCor = isAnswerCorrect(`q${i}`, userAnswers[`q${i}`]);
+            notesExplHtml += `<div>${i}. Your answer: "${userVal}" → ${isCor ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctVal})</div>`;
+            notesExplHtml += `<div class="word-detail">💡 ${getExplanation(`q${i}`, userVal, correctVal)}</div>`;
+        }
+        const notesGroupExp = document.getElementById('exp-notes-group');
+        if (notesGroupExp) {
+            notesGroupExp.innerHTML = notesExplHtml;
+            notesGroupExp.classList.add('show');
+        }
+        for (let i = 6; i <= 13; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correctVal = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correctVal);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>${getExplanation(`q${i}`, userVal, correctVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        renderQuiz();
+        displayExplanationsAfterSubmit();
+        
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"",
+            q6:"", q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
